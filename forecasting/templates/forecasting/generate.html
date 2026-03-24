@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 dark:from-gray-950 dark:via-purple-950 dark:to-indigo-950 flex items-center justify-center p-4 sm:p-6 lg:p-8">
+
+  <div class="w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl">
+
+    <!-- Card with glass effect -->
+    <div class="backdrop-blur-2xl bg-white/30 dark:bg-gray-900/30 border border-white/20 dark:border-gray-700/30 rounded-2xl sm:rounded-3xl shadow-2xl shadow-purple-500/20 p-6 sm:p-8 md:p-10 transition-all duration-300 hover:shadow-purple-500/30">
+
+      <!-- Header -->
+      <div class="text-center mb-6 sm:mb-8">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent tracking-tight">
+          Generate AI Forecast ✨
+        </h2>
+        <p class="mt-2 sm:mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-400 px-2 sm:px-0">
+          Select product, model & horizon — get powerful predictions instantly
+        </p>
+      </div>
+
+      {% if error %}
+      <div class="mb-5 sm:mb-6 p-3 sm:p-4 bg-red-100/80 dark:bg-red-900/40 border border-red-200/60 dark:border-red-800/50 rounded-xl text-red-700 dark:text-red-300 text-center font-medium text-sm sm:text-base">
+        {{ error }}
+      </div>
+      {% endif %}
+
+      <form method="post" class="space-y-5 sm:space-y-6">
+        {% csrf_token %}
+
+        <!-- Product Select -->
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5 sm:mb-2">
+            Product
+          </label>
+          <div class="relative">
+            <select 
+              name="product" 
+              required
+              class="w-full px-3 sm:px-4 py-3 sm:py-3.5 bg-white/40 dark:bg-gray-800/40 border border-gray-300/60 dark:border-gray-600/60 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all appearance-none shadow-inner text-sm sm:text-base"
+            >
+              <option value="" disabled selected hidden>Select a product...</option>
+              {% for p in products %}
+                <option value="{{ p.id }}">{{ p.name }}</option>
+              {% endfor %}
+            </select>
+            <!-- Custom dropdown arrow -->
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 sm:px-3 text-gray-500 dark:text-gray-400">
+              <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Model Select -->
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5 sm:mb-2">
+            Forecasting Model
+          </label>
+          <div class="relative">
+            <select 
+              name="model" 
+              required
+              class="w-full px-3 sm:px-4 py-3 sm:py-3.5 bg-white/40 dark:bg-gray-800/40 border border-gray-300/60 dark:border-gray-600/60 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all appearance-none shadow-inner text-sm sm:text-base"
+            >
+              <option value="ARIMA">ARIMA — Fast & Reliable</option>
+              <option value="PROPHET">Prophet — Excellent for Seasonality & Holidays</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 sm:px-3 text-gray-500 dark:text-gray-400">
+              <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Forecast Horizon -->
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5 sm:mb-2">
+            Forecast Horizon (days)
+          </label>
+          <input
+            type="number"
+            name="days"
+            min="1"
+            max="365"
+            placeholder="e.g. 30, 90, 180"
+            required
+            class="w-full px-3 sm:px-4 py-3 sm:py-3.5 bg-white/40 dark:bg-gray-800/40 border border-gray-300/60 dark:border-gray-600/60 rounded-xl text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all shadow-inner placeholder-gray-500 dark:placeholder-gray-400 text-sm sm:text-base"
+          >
+          <p class="mt-1 text-xs sm:text-sm text-gray-500 dark:text-gray-400 px-1">
+            Recommended: 7–90 days • Max 365 days
+          </p>
+        </div>
+
+        <!-- Submit Button -->
+        <button 
+          type="submit"
+          class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold py-3.5 sm:py-4 px-5 sm:px-6 rounded-xl shadow-lg shadow-purple-500/30 transform transition-all duration-300 hover:scale-[1.02] hover:shadow-purple-500/50 focus:outline-none focus:ring-4 focus:ring-purple-300 dark:focus:ring-purple-700/50 flex items-center justify-center gap-2 sm:gap-2 group mt-2 text-sm sm:text-base"
+        >
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 group-hover:rotate-12 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          Generate Forecast Now
+        </button>
+      </form>
+
+      <!-- Optional subtle footer hint -->
+      <p class="text-center text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-6 sm:mt-8">
+        Powered by ForecastPro AI • Results in seconds
+      </p>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}

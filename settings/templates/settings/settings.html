@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50/40 to-pink-50/30 
+            dark:from-slate-950 dark:via-purple-950/20 dark:to-indigo-950/10 
+            py-6 sm:py-8 lg:py-10 px-4 sm:px-6 lg:px-8 flex items-start justify-center">
+
+  <div class="w-full max-w-2xl lg:max-w-3xl">
+
+    <!-- Card -->
+    <div class="backdrop-blur-2xl bg-white/35 dark:bg-slate-800/35 border border-white/25 dark:border-slate-700/35 
+                rounded-2xl sm:rounded-3xl shadow-2xl shadow-purple-500/15 p-6 sm:p-8 md:p-10 
+                transition-all duration-300 hover:shadow-purple-500/25">
+
+      <!-- Header -->
+      <div class="text-center mb-8 sm:mb-10">
+        <div class="mx-auto mb-4 sm:mb-5 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl 
+                    bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center shadow-lg shadow-purple-500/30">
+          <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                  d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold 
+                   bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 
+                   bg-clip-text text-transparent tracking-tight">
+          System Settings ⚙️
+        </h1>
+        <p class="mt-2 sm:mt-3 text-sm sm:text-base md:text-lg text-slate-600 dark:text-slate-400">
+          Customize default behavior and alert thresholds
+        </p>
+      </div>
+
+      <!-- Success / Error Message (optional – add your logic) -->
+      {% if messages %}
+        <div class="mb-6 sm:mb-8 space-y-3">
+          {% for message in messages %}
+            <div class="p-4 rounded-xl text-center font-medium
+                        {% if message.tags == 'success' %}bg-green-100/80 dark:bg-green-900/40 text-green-800 dark:text-green-200 border border-green-200/60{% endif %}
+                        {% if message.tags == 'error' %}bg-red-100/80 dark:bg-red-900/40 text-red-800 dark:text-red-200 border border-red-200/60{% endif %}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <!-- Form -->
+      <form method="post" class="space-y-6 sm:space-y-7">
+        {% csrf_token %}
+
+        <!-- Stock Alert Threshold -->
+        <div>
+          <label class="block text-sm sm:text-base font-semibold text-slate-700 dark:text-slate-300 mb-2">
+            Stock Alert Threshold
+            <span class="text-xs sm:text-sm font-normal text-slate-500 dark:text-slate-400 ml-1.5">
+              (Alert when forecast > stock by this amount)
+            </span>
+          </label>
+          <input 
+            type="number" 
+            name="stock_threshold" 
+            value="{{ settings.stock_threshold|default:10 }}" 
+            min="1" 
+            step="1"
+            required
+            class="w-full px-4 sm:px-5 py-3 sm:py-4 bg-white/50 dark:bg-slate-700/50 
+                  border border-slate-300/70 dark:border-slate-600/60 rounded-xl 
+                  text-slate-900 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400
+                  focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent 
+                  transition-all shadow-inner text-base sm:text-lg"
+          >
+        </div>
+
+        <!-- Default Forecast Days -->
+        <div>
+          <label class="block text-sm sm:text-base font-semibold text-slate-700 dark:text-slate-300 mb-2">
+            Default Forecast Horizon (days)
+          </label>
+          <input 
+            type="number" 
+            name="default_forecast_days" 
+            value="{{ settings.default_forecast_days|default:30 }}" 
+            min="7" 
+            max="365" 
+            step="1"
+            required
+            class="w-full px-4 sm:px-5 py-3 sm:py-4 bg-white/50 dark:bg-slate-700/50 
+                  border border-slate-300/70 dark:border-slate-600/60 rounded-xl 
+                  text-slate-900 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400
+                  focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent 
+                  transition-all shadow-inner text-base sm:text-lg"
+          >
+          <p class="mt-1.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            Recommended range: 7–90 days
+          </p>
+        </div>
+
+        <!-- Default Model -->
+        <div>
+          <label class="block text-sm sm:text-base font-semibold text-slate-700 dark:text-slate-300 mb-2">
+            Default Forecasting Model
+          </label>
+          <select 
+            name="default_model" 
+            class="w-full px-4 sm:px-5 py-3 sm:py-4 bg-white/50 dark:bg-slate-700/50 
+                  border border-slate-300/70 dark:border-slate-600/60 rounded-xl 
+                  text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 
+                  focus:ring-indigo-500 focus:border-transparent transition-all shadow-inner 
+                  appearance-none text-base sm:text-lg"
+          >
+            <option value="ARIMA" {% if settings.default_model == "ARIMA" %}selected{% endif %}>
+              ARIMA — Fast & Reliable
+            </option>
+            <option value="PROPHET" {% if settings.default_model == "PROPHET" or not settings.default_model %}selected{% endif %}>
+              Prophet — Best for Seasonality & Holidays
+            </option>
+          </select>
+        </div>
+
+        <!-- Save Button -->
+        <button 
+          type="submit"
+          class="w-full mt-3 sm:mt-5 bg-gradient-to-r from-indigo-600 to-purple-600 
+                hover:from-indigo-700 hover:to-purple-700 
+                text-white font-bold py-3.5 sm:py-4 px-6 sm:px-8 rounded-xl 
+                shadow-lg shadow-purple-500/40 hover:shadow-purple-600/50 
+                transition-all duration-300 hover:scale-[1.02] 
+                focus:outline-none focus:ring-4 focus:ring-purple-300 dark:focus:ring-purple-700/50 
+                flex items-center justify-center gap-2 sm:gap-3 group text-base sm:text-lg"
+        >
+          <svg class="w-5 h-5 sm:w-6 sm:h-6 group-hover:rotate-12 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+          Save Settings
+        </button>
+      </form>
+
+      <!-- Hint -->
+      <p class="text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-8 sm:mt-10">
+        Changes apply to new forecasts • Existing ones remain unchanged
+      </p>
+
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

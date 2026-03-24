@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register • ForecastPro AI</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4f46e5',
+            'primary-dark': '#4338ca',
+            accent: '#a855f7',
+            'accent-dark': '#9333ea',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 dark:from-gray-950 dark:via-purple-950 dark:to-indigo-950 flex items-center justify-center p-4 sm:p-6 lg:p-8">
+
+  <div class="w-full max-w-md sm:max-w-lg md:max-w-xl">
+
+    <!-- Glassmorphic Register Card -->
+    <div class="backdrop-blur-2xl bg-white/30 dark:bg-gray-900/30 border border-white/20 dark:border-gray-700/30 rounded-3xl shadow-2xl shadow-purple-500/25 p-6 sm:p-8 md:p-10 transition-all duration-300 hover:shadow-purple-500/35">
+
+      <!-- Header -->
+      <div class="text-center mb-8 sm:mb-10">
+        <div class="mx-auto mb-4 sm:mb-5 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center shadow-lg shadow-purple-500/40">
+          <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+          </svg>
+        </div>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent tracking-tight">
+          Join ForecastPro AI
+        </h1>
+        <p class="mt-2 sm:mt-3 text-base sm:text-lg text-gray-600 dark:text-gray-400 px-2 sm:px-0">
+          Create your account and start forecasting smarter
+        </p>
+      </div>
+
+      <!-- Form Errors (if any) -->
+      {% if form.errors %}
+      <div class="mb-5 sm:mb-6 p-4 bg-red-100/70 dark:bg-red-900/40 border border-red-200/60 dark:border-red-800/50 rounded-xl text-red-700 dark:text-red-300 text-center text-sm">
+        {% for field in form %}
+          {% for error in field.errors %}
+            {{ field.label }}: {{ error }}<br>
+          {% endfor %}
+        {% endfor %}
+        {% if form.non_field_errors %}
+          {{ form.non_field_errors|join:"<br>" }}
+        {% endif %}
+      </div>
+      {% endif %}
+
+      <!-- Registration Form -->
+      <form method="post" class="space-y-5 sm:space-y-6">
+        {% csrf_token %}
+
+        <!-- Username -->
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5 sm:mb-2">
+            Username
+          </label>
+          <input
+            type="text"
+            name="username"
+            required
+            autofocus
+            minlength="3"
+            maxlength="30"
+            class="w-full px-4 sm:px-5 py-3.5 sm:py-4 bg-white/40 dark:bg-gray-800/40 border border-gray-300/60 dark:border-gray-600/60 rounded-xl text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all shadow-inner text-base"
+            placeholder="Choose a unique username"
+          />
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5 sm:mb-2">
+            Password
+          </label>
+          <input
+            type="password"
+            name="password"
+            required
+            minlength="8"
+            class="w-full px-4 sm:px-5 py-3.5 sm:py-4 bg-white/40 dark:bg-gray-800/40 border border-gray-300/60 dark:border-gray-600/60 rounded-xl text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all shadow-inner text-base"
+            placeholder="At least 8 characters"
+          />
+          <p class="mt-1 text-xs sm:text-sm text-gray-500 dark:text-gray-400 px-1">
+            Use 8+ characters with a mix of letters, numbers & symbols
+          </p>
+        </div>
+
+        <!-- Confirm Password -->
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5 sm:mb-2">
+            Confirm Password
+          </label>
+          <input
+            type="password"
+            name="password_confirm"
+            required
+            class="w-full px-4 sm:px-5 py-3.5 sm:py-4 bg-white/40 dark:bg-gray-800/40 border border-gray-300/60 dark:border-gray-600/60 rounded-xl text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all shadow-inner text-base"
+            placeholder="Repeat your password"
+          />
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold py-3.5 sm:py-4 px-6 sm:px-8 rounded-xl shadow-lg shadow-purple-500/40 transform transition-all duration-300 hover:scale-[1.02] hover:shadow-purple-600/50 focus:outline-none focus:ring-4 focus:ring-purple-300 dark:focus:ring-purple-700/50 flex items-center justify-center gap-2 sm:gap-3 group mt-2 text-base sm:text-lg"
+        >
+          <svg class="w-5 h-5 sm:w-5 sm:h-5 group-hover:rotate-12 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+          Create Account
+        </button>
+      </form>
+
+      <!-- Login link -->
+      <p class="mt-6 sm:mt-8 text-center text-sm sm:text-base text-gray-600 dark:text-gray-400">
+        Already have an account? 
+        <a href="/login/" class="font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300">
+          Sign in here →
+        </a>
+      </p>
+
+    </div>
+
+    <!-- Footer note -->
+    <p class="text-center text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-6 sm:mt-8">
+      ForecastPro AI • Secure registration • Start forecasting today
+    </p>
+
+  </div>
+
+</body>
+</html>

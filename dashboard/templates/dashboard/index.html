@@ -1,0 +1,391 @@
+{% extends "base.html" %}
+
+{% block title %}ForecastPro Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- Animated background overlay (very subtle) -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/5 via-purple-500/5 to-pink-500/5 animate-gradient-slow"></div>
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(99,102,241,0.08)_0%,transparent_50%)]"></div>
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_70%,rgba(168,85,247,0.07)_0%,transparent_50%)]"></div>
+</div>
+
+<div class="relative min-h-screen pt-4 sm:pt-6 lg:pt-8 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-10">
+
+  <div class="max-w-7xl mx-auto">
+
+    <!-- Hero Header – cinematic style -->
+    <header class="relative mb-10 sm:mb-14 lg:mb-16 text-center">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-indigo-500/10 via-transparent to-transparent blur-3xl opacity-60 animate-pulse-slow"></div>
+      
+      <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black 
+                 bg-gradient-to-r from-indigo-600 via-purple-600 via-pink-500 to-rose-500 
+                 bg-clip-text text-transparent tracking-tight leading-tight
+                 drop-shadow-2xl animate-title-glow">
+        Forecast<span class="text-pink-500">.</span>Pro
+      </h1>
+
+      <p class="mt-4 sm:mt-5 text-lg sm:text-xl md:text-2xl lg:text-3xl 
+                text-slate-700 dark:text-slate-200 font-medium tracking-wide
+                opacity-90 animate-fade-in-up delay-300">
+        Next-Generation AI Forecasting <span class="text-purple-600 dark:text-purple-400">Reimagined</span> ✨
+      </p>
+
+      <div class="mt-6 sm:mt-8 inline-flex items-center gap-3 px-5 py-2.5 rounded-full 
+                  bg-white/30 dark:bg-slate-800/30 backdrop-blur-lg border border-white/20 dark:border-slate-700/30
+                  shadow-lg shadow-purple-500/20 animate-fade-in-up delay-500">
+        <span class="text-sm sm:text-base font-semibold text-slate-700 dark:text-slate-300">
+          Last updated • {{ "now"|date:"M j, Y H:i" }} PKT
+        </span>
+      </div>
+    </header>
+
+    <!-- EXTRAORDINARY Colorful Quick Access Cards -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-6 gap-5 sm:gap-6 md:gap-8 lg:gap-10 mb-14 lg:mb-20">
+
+      <!-- Upload Sales – Electric Blue -->
+      <a href="/sales/upload/" class="group relative">
+        <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-blue-600/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-70 transition-opacity duration-700"></div>
+        <div class="relative backdrop-blur-xl bg-gradient-to-br from-blue-50/90 to-cyan-50/70 dark:from-blue-950/60 dark:to-cyan-950/50 
+                    border border-blue-200/60 dark:border-blue-700/40 rounded-3xl p-6 sm:p-8 
+                    shadow-2xl shadow-blue-500/30 hover:shadow-blue-600/50 
+                    hover:-translate-y-4 hover:scale-[1.04] transition-all duration-500 ease-out">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 
+                      flex items-center justify-center text-white text-4xl mb-5 
+                      shadow-xl shadow-cyan-600/40 group-hover:rotate-12 group-hover:scale-110 transition-transform duration-500">
+            <svg class="w-9 h-9 sm:w-11 sm:h-11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+          </div>
+          <p class="text-xl sm:text-2xl font-bold text-center text-blue-900 dark:text-blue-100 group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors">
+            Upload Sales
+          </p>
+        </div>
+      </a>
+
+      <!-- Generate Forecast – Vibrant Purple -->
+      <a href="/forecast/generate/" class="group relative">
+        <div class="absolute inset-0 bg-gradient-to-br from-violet-500/20 to-purple-600/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-70 transition-opacity duration-700"></div>
+        <div class="relative backdrop-blur-xl bg-gradient-to-br from-purple-50/90 to-violet-50/70 dark:from-purple-950/60 dark:to-violet-950/50 
+                    border border-purple-200/60 dark:border-purple-700/40 rounded-3xl p-6 sm:p-8 
+                    shadow-2xl shadow-purple-500/30 hover:shadow-purple-600/50 
+                    hover:-translate-y-4 hover:scale-[1.04] transition-all duration-500 ease-out">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-2xl bg-gradient-to-br from-violet-600 to-purple-600 
+                      flex items-center justify-center text-white text-4xl mb-5 
+                      shadow-xl shadow-purple-600/40 group-hover:rotate-12 group-hover:scale-110 transition-transform duration-500">
+            <svg class="w-9 h-9 sm:w-11 sm:h-11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+          </div>
+          <p class="text-xl sm:text-2xl font-bold text-center text-purple-900 dark:text-purple-100 group-hover:text-purple-700 dark:group-hover:text-purple-300 transition-colors">
+            Generate Forecast
+          </p>
+        </div>
+      </a>
+
+      <!-- Forecast List – Fresh Teal/Cyan (NEW) -->
+      <a href="/forecast/list/" class="group relative">
+        <div class="absolute inset-0 bg-gradient-to-br from-teal-500/20 to-cyan-600/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-70 transition-opacity duration-700"></div>
+        <div class="relative backdrop-blur-xl bg-gradient-to-br from-teal-50/90 to-cyan-50/70 dark:from-teal-950/60 dark:to-cyan-950/50 
+                    border border-teal-200/60 dark:border-teal-700/40 rounded-3xl p-6 sm:p-8 
+                    shadow-2xl shadow-teal-500/30 hover:shadow-teal-600/50 
+                    hover:-translate-y-4 hover:scale-[1.04] transition-all duration-500 ease-out">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-600 
+                      flex items-center justify-center text-white text-4xl mb-5 
+                      shadow-xl shadow-teal-600/40 group-hover:rotate-12 group-hover:scale-110 transition-transform duration-500">
+            <svg class="w-9 h-9 sm:w-11 sm:h-11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+          </div>
+          <p class="text-xl sm:text-2xl font-bold text-center text-teal-900 dark:text-teal-100 group-hover:text-teal-700 dark:group-hover:text-teal-300 transition-colors">
+            Forecast List
+          </p>
+        </div>
+      </a>
+
+      <!-- Reports – Golden Amber -->
+      <a href="/reports/" class="group relative">
+        <div class="absolute inset-0 bg-gradient-to-br from-amber-500/20 to-yellow-500/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-70 transition-opacity duration-700"></div>
+        <div class="relative backdrop-blur-xl bg-gradient-to-br from-amber-50/90 to-yellow-50/70 dark:from-amber-950/60 dark:to-yellow-950/50 
+                    border border-amber-200/60 dark:border-amber-700/40 rounded-3xl p-6 sm:p-8 
+                    shadow-2xl shadow-amber-500/30 hover:shadow-amber-600/50 
+                    hover:-translate-y-4 hover:scale-[1.04] transition-all duration-500 ease-out">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-2xl bg-gradient-to-br from-amber-500 to-yellow-600 
+                      flex items-center justify-center text-white text-4xl mb-5 
+                      shadow-xl shadow-amber-600/40 group-hover:rotate-12 group-hover:scale-110 transition-transform duration-500">
+            <svg class="w-9 h-9 sm:w-11 sm:h-11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <p class="text-xl sm:text-2xl font-bold text-center text-amber-900 dark:text-amber-100 group-hover:text-amber-700 dark:group-hover:text-amber-300 transition-colors">
+            Reports
+          </p>
+        </div>
+      </a>
+
+      <!-- Alerts – Fiery Red -->
+      <a href="/alerts/" class="group relative">
+        <div class="absolute inset-0 bg-gradient-to-br from-red-500/20 to-rose-600/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-70 transition-opacity duration-700"></div>
+        <div class="relative backdrop-blur-xl bg-gradient-to-br from-red-50/90 to-rose-50/70 dark:from-red-950/60 dark:to-rose-950/50 
+                    border border-red-200/60 dark:border-red-700/40 rounded-3xl p-6 sm:p-8 
+                    shadow-2xl shadow-red-500/30 hover:shadow-red-600/50 
+                    hover:-translate-y-4 hover:scale-[1.04] transition-all duration-500 ease-out">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-2xl bg-gradient-to-br from-red-600 to-rose-600 
+                      flex items-center justify-center text-white text-4xl mb-5 
+                      shadow-xl shadow-red-600/40 group-hover:rotate-12 group-hover:scale-110 transition-transform duration-500">
+            <svg class="w-9 h-9 sm:w-11 sm:h-11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+          </div>
+          <p class="text-xl sm:text-2xl font-bold text-center text-red-900 dark:text-red-100 group-hover:text-red-700 dark:group-hover:text-red-300 transition-colors">
+            Alerts
+          </p>
+        </div>
+      </a>
+
+      <!-- Settings – Mystic Indigo -->
+      <a href="/settings/" class="group relative">
+        <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/20 to-violet-600/20 rounded-3xl blur-2xl opacity-0 group-hover:opacity-70 transition-opacity duration-700"></div>
+        <div class="relative backdrop-blur-xl bg-gradient-to-br from-indigo-50/90 to-violet-50/70 dark:from-indigo-950/60 dark:to-violet-950/50 
+                    border border-indigo-200/60 dark:border-indigo-800/40 rounded-3xl p-6 sm:p-8 
+                    shadow-2xl shadow-indigo-500/30 hover:shadow-indigo-600/50 
+                    hover:-translate-y-4 hover:scale-[1.04] transition-all duration-500 ease-out">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-700 
+                      flex items-center justify-center text-white text-4xl mb-5 
+                      shadow-xl shadow-indigo-600/40 group-hover:rotate-12 group-hover:scale-110 transition-transform duration-500">
+            <svg class="w-9 h-9 sm:w-11 sm:h-11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <p class="text-xl sm:text-2xl font-bold text-center text-indigo-900 dark:text-indigo-100 group-hover:text-indigo-700 dark:group-hover:text-indigo-300 transition-colors">
+            Settings
+          </p>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- KPIs – enhanced colorful cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 md:gap-8 mb-10 sm:mb-14 lg:mb-16">
+      <div class="group bg-gradient-to-br from-indigo-50/80 to-blue-50/60 dark:from-indigo-950/50 dark:to-blue-950/40 backdrop-blur-lg border border-indigo-200/50 dark:border-indigo-800/40 rounded-3xl p-6 sm:p-8 shadow-xl shadow-indigo-500/20 hover:shadow-indigo-600/40 hover:-translate-y-2 transition-all duration-500">
+        <p class="text-sm sm:text-base font-medium text-indigo-700 dark:text-indigo-300 uppercase tracking-wide">Products</p>
+        <p class="text-4xl sm:text-5xl md:text-6xl font-black text-indigo-800 dark:text-indigo-200 mt-3 animate-count" data-target="{{ product_count }}">0</p>
+      </div>
+
+      <div class="group bg-gradient-to-br from-purple-50/80 to-violet-50/60 dark:from-purple-950/50 dark:to-violet-950/40 backdrop-blur-lg border border-purple-200/50 dark:border-purple-800/40 rounded-3xl p-6 sm:p-8 shadow-xl shadow-purple-500/20 hover:shadow-purple-600/40 hover:-translate-y-2 transition-all duration-500">
+        <p class="text-sm sm:text-base font-medium text-purple-700 dark:text-purple-300 uppercase tracking-wide">Forecast Records</p>
+        <p class="text-4xl sm:text-5xl md:text-6xl font-black text-purple-800 dark:text-purple-200 mt-3 animate-count" data-target="{{ forecast_count }}">0</p>
+      </div>
+
+      <div class="group bg-gradient-to-br from-pink-50/80 to-rose-50/60 dark:from-pink-950/50 dark:to-rose-950/40 backdrop-blur-lg border border-pink-200/50 dark:border-pink-800/40 rounded-3xl p-6 sm:p-8 shadow-xl shadow-pink-500/20 hover:shadow-pink-600/40 hover:-translate-y-2 transition-all duration-500 lg:col-span-1">
+        <p class="text-sm sm:text-base font-medium text-pink-700 dark:text-pink-300 uppercase tracking-wide">Avg RMSE</p>
+        <p class="text-4xl sm:text-5xl md:text-6xl font-black text-pink-800 dark:text-pink-200 mt-3 animate-count" data-target="{{ avg_rmse|floatformat:2 }}">0.0</p>
+        <p class="mt-2 text-sm text-pink-600 dark:text-pink-400">Lower = better accuracy</p>
+      </div>
+    </div>
+
+    <!-- Alerts – Dramatic danger style -->
+    {% if alerts %}
+    <div class="relative mb-12 lg:mb-16 rounded-3xl border border-red-300/40 dark:border-red-800/40 
+                bg-gradient-to-br from-red-50/70 to-rose-50/50 dark:from-red-950/50 dark:to-rose-950/40 
+                backdrop-blur-xl shadow-2xl shadow-red-500/30 p-6 sm:p-8 overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-r from-red-500/5 to-rose-500/5 animate-pulse-slow"></div>
+      <div class="relative z-10">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-red-600 to-rose-600 
+                      flex items-center justify-center text-white text-3xl shadow-xl shadow-red-600/50">
+            <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+          </div>
+          <h3 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-red-800 dark:text-red-200">
+            Critical Stock Alerts
+          </h3>
+        </div>
+
+        <div class="space-y-4 max-h-80 sm:max-h-96 overflow-y-auto pr-2 text-base sm:text-lg">
+          {% for a in alerts %}
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between bg-white/60 dark:bg-slate-800/60 p-5 rounded-2xl border border-red-200/40 dark:border-red-800/30 shadow-md">
+            <div>
+              <p class="font-bold text-red-800 dark:text-red-200">{{ a.product.name }}</p>
+              <p class="text-sm text-red-700 dark:text-red-300">{{ a.alert_date }}</p>
+            </div>
+            <p class="mt-3 sm:mt-0 font-extrabold text-xl sm:text-2xl text-red-700 dark:text-red-300">
+              Forecast {{ a.forecast_qty }} > Stock {{ a.stock }}
+            </p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Chart – cinematic presentation -->
+    <div class="relative backdrop-blur-xl bg-gradient-to-br from-white/70 to-slate-50/70 dark:from-slate-800/70 dark:to-slate-900/70 
+                border border-slate-200/50 dark:border-slate-700/40 rounded-3xl sm:rounded-4xl 
+                shadow-2xl shadow-purple-500/30 p-6 sm:p-8 md:p-10 overflow-hidden">
+      
+      <div class="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-pink-500/5 animate-pulse-slow"></div>
+      
+      <div class="relative z-10">
+        <h3 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-800 dark:text-slate-100 mb-6 sm:mb-8 flex items-center gap-4">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-purple-600 to-pink-600 
+                      flex items-center justify-center text-white shadow-xl shadow-purple-600/50">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+          </div>
+          Sales vs Forecast Trend
+        </h3>
+
+        <div class="w-full h-64 sm:h-80 md:h-[420px] lg:h-[500px] xl:h-[560px]">
+          <canvas id="chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Data -->
+<script id="sales-data" type="application/json">{{ sales_data|safe }}</script>
+<script id="forecast-data" type="application/json">{{ forecast_data|safe }}</script>
+
+<script>
+// Counter animation with easing
+document.querySelectorAll('.animate-count').forEach(el => {
+  const target = parseFloat(el.getAttribute('data-target'));
+  let current = 0;
+  const duration = 1800; // ms
+  const startTime = performance.now();
+
+  function animate(time) {
+    const elapsed = time - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3); // cubic ease-out
+    current = target * eased;
+    el.textContent = Number.isInteger(target) ? Math.round(current).toLocaleString() : current.toFixed(2);
+    if (progress < 1) requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+});
+
+// Chart – enhanced visual style
+const sales = JSON.parse(document.getElementById("sales-data").textContent || "[]");
+const forecast = JSON.parse(document.getElementById("forecast-data").textContent || "[]");
+
+const allDates = [...new Set([...sales.map(s => s.date), ...forecast.map(f => f.date)])].sort();
+
+const salesQty = allDates.map(d => sales.find(s => s.date === d)?.qty ?? null);
+const forecastQty = allDates.map(d => forecast.find(f => f.date === d)?.qty ?? null);
+
+new Chart(document.getElementById("chart"), {
+  type: "line",
+  data: {
+    labels: allDates,
+    datasets: [
+      {
+        label: "Actual Sales",
+        data: salesQty,
+        borderColor: "#4f46e5",
+        backgroundColor: "rgba(79,70,229,0.18)",
+        borderWidth: 4,
+        tension: 0.4,
+        pointRadius: 5,
+        pointHoverRadius: 9,
+        pointBackgroundColor: "#fff",
+        pointBorderColor: "#4f46e5",
+        pointBorderWidth: 3,
+        fill: true
+      },
+      {
+        label: "AI Forecast",
+        data: forecastQty,
+        borderColor: "#a855f7",
+        backgroundColor: "rgba(168,85,247,0.18)",
+        borderWidth: 4,
+        borderDash: [6, 4],
+        tension: 0.4,
+        pointRadius: 5,
+        pointHoverRadius: 9,
+        pointBackgroundColor: "#fff",
+        pointBorderColor: "#a855f7",
+        pointBorderWidth: 3,
+        fill: true
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: "index", intersect: false },
+    plugins: {
+      legend: {
+        position: "top",
+        labels: {
+          font: { size: window.innerWidth < 640 ? 13 : 16, weight: "bold" },
+          padding: 20,
+          usePointStyle: true,
+          boxWidth: 12
+        }
+      },
+      tooltip: {
+        backgroundColor: "rgba(15,23,42,0.92)",
+        titleFont: { size: 15 },
+        bodyFont: { size: 14 },
+        padding: 12,
+        cornerRadius: 10
+      }
+    },
+    scales: {
+      x: {
+        grid: { display: false },
+        ticks: { font: { size: window.innerWidth < 640 ? 11 : 13 } }
+      },
+      y: {
+        beginAtZero: true,
+        grid: { color: "rgba(148,163,184,0.18)" },
+        ticks: { font: { size: window.innerWidth < 640 ? 11 : 13 } }
+      }
+    },
+    elements: {
+      line: { tension: 0.4 }
+    }
+  }
+});
+</script>
+
+<style>
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .animate-fade-in { animation: fadeIn 0.9s ease-out forwards; }
+  .animate-fade-in-up { animation: fadeIn 1s ease-out 0.2s forwards; }
+
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 0.8; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.03); }
+  }
+  .animate-pulse-slow { animation: pulse-slow 12s infinite ease-in-out; }
+
+  @keyframes title-glow {
+    0%, 100% { text-shadow: 0 0 20px rgba(168,85,247,0.3); }
+    50% { text-shadow: 0 0 40px rgba(168,85,247,0.6), 0 0 60px rgba(236,72,153,0.4); }
+  }
+  .animate-title-glow { animation: title-glow 8s infinite ease-in-out; }
+
+  @keyframes gradient-slow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .animate-gradient-slow {
+    background-size: 300% 300%;
+    animation: gradient-slow 25s ease infinite;
+  }
+</style>
+
+{% endblock %}

@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}Alerts • ForecastPro AI{% endblock %}
+
+{% block content %}
+
+<div class="min-h-screen bg-gradient-to-br from-slate-50 via-red-50/30 to-rose-50/20 
+            dark:from-slate-950 dark:via-red-950/20 dark:to-rose-950/10 
+            pt-6 sm:pt-8 lg:pt-10 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-10">
+
+  <div class="max-w-5xl mx-auto">
+
+    <!-- Hero Header – Urgent & Cinematic -->
+    <header class="relative mb-10 sm:mb-14 lg:mb-16 text-center">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-red-500/15 via-transparent to-transparent blur-3xl opacity-80 animate-pulse-slow"></div>
+      
+      <h1 class="text-5xl sm:text-6xl md:text-7xl font-black 
+                 bg-gradient-to-r from-red-600 via-rose-600 to-pink-600 
+                 bg-clip-text text-transparent tracking-tight drop-shadow-2xl animate-title-glow">
+        Critical Alerts 🚨
+      </h1>
+
+      <p class="mt-4 sm:mt-5 text-xl sm:text-2xl md:text-3xl text-red-800 dark:text-red-200 font-medium">
+        Stay ahead of stock shortages with real-time AI warnings
+      </p>
+
+      <div class="mt-6 inline-flex items-center gap-3 px-6 py-3 rounded-full 
+                  bg-gradient-to-r from-red-50/80 to-rose-50/60 dark:from-red-950/50 dark:to-rose-950/40 
+                  border border-red-200/50 dark:border-red-800/40 shadow-lg backdrop-blur-xl animate-fade-in-up">
+        <span class="text-base sm:text-lg font-semibold text-red-700 dark:text-red-300">
+          {{ alerts|length }} Active Alert{{ alerts|length|pluralize }}
+        </span>
+      </div>
+    </header>
+
+    <!-- Alerts – Premium, Pulsing Cards -->
+    {% if alerts %}
+    <div class="space-y-6 sm:space-y-8">
+      {% for alert in alerts %}
+      <div class="group relative overflow-hidden backdrop-blur-xl 
+                  bg-gradient-to-br from-white/70 to-red-50/60 dark:from-slate-800/70 dark:to-red-950/50 
+                  border border-red-200/60 dark:border-red-800/50 rounded-3xl 
+                  shadow-2xl shadow-red-500/30 hover:shadow-red-600/50 
+                  hover:-translate-y-3 hover:scale-[1.02] transition-all duration-500 ease-out">
+
+        <!-- Pulsing urgency glow -->
+        <div class="absolute inset-0 bg-gradient-to-r from-red-500/10 to-rose-500/10 opacity-0 group-hover:opacity-100 animate-pulse-slow transition-opacity duration-700"></div>
+
+        <div class="relative z-10 p-6 sm:p-8 lg:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+
+          <!-- Left: Alert Info -->
+          <div class="flex-1">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-red-600 to-rose-600 
+                          flex items-center justify-center text-white text-4xl shadow-xl shadow-red-600/50 
+                          group-hover:rotate-6 group-hover:scale-110 transition-transform duration-500">
+                <svg class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+              </div>
+
+              <div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-red-800 dark:text-red-200">
+                  {{ alert.product.name }}
+                </h3>
+                <p class="text-base sm:text-lg text-red-700 dark:text-red-300 mt-1">
+                  {{ alert.message }}
+                </p>
+              </div>
+            </div>
+
+            <div class="text-sm text-red-600 dark:text-red-400 opacity-80">
+              Triggered: {{ alert.created_at|date:"M j, Y H:i" }} PKT
+            </div>
+          </div>
+
+          <!-- Right: Status Badge -->
+          <div class="flex flex-col items-center sm:items-end gap-3">
+            <span class="px-6 py-2.5 rounded-full bg-gradient-to-r from-red-600 to-rose-600 
+                        text-white font-bold text-lg shadow-lg shadow-red-500/50 
+                        animate-pulse group-hover:scale-105 transition-transform">
+              Critical
+            </span>
+            {% if not alert.is_read %}
+            <span class="text-xs sm:text-sm font-medium text-red-700 dark:text-red-300">
+              Unread
+            </span>
+            {% endif %}
+          </div>
+
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% else %}
+
+      <!-- Empty State – Elegant & Inviting -->
+      <div class="py-20 sm:py-28 lg:py-32 text-center">
+        <div class="inline-block p-10 sm:p-12 rounded-3xl bg-gradient-to-br from-slate-50/80 to-indigo-50/60 dark:from-slate-900/60 dark:to-indigo-950/50 backdrop-blur-xl border border-slate-200/50 dark:border-slate-700/40 shadow-2xl">
+          <svg class="mx-auto h-24 w-24 sm:h-32 sm:w-32 text-slate-400 dark:text-slate-600 mb-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <h3 class="text-3xl sm:text-4xl font-bold text-slate-800 dark:text-slate-100 mb-4">
+            All Clear – No Active Alerts
+          </h3>
+          <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-lg mx-auto">
+            Your inventory is safe for now. Keep generating forecasts to stay proactive!
+          </p>
+          <a href="/forecast/generate/" 
+             class="mt-10 inline-flex items-center px-10 py-5 bg-gradient-to-r from-indigo-600 to-purple-600 
+                   hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-xl rounded-2xl 
+                   shadow-2xl shadow-purple-500/40 hover:shadow-purple-600/60 hover:scale-[1.05] transition-all duration-500">
+            Generate Forecast Now →
+          </a>
+        </div>
+      </div>
+
+    {% endif %}
+
+    <!-- Footer Note -->
+    <p class="text-center mt-12 text-base sm:text-lg text-slate-500 dark:text-slate-400 italic">
+      ForecastPro AI • Real-time intelligence keeping your business one step ahead
+    </p>
+
+  </div>
+</div>
+
+<style>
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 0.7; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+  .animate-pulse-slow { animation: pulse-slow 10s infinite ease-in-out; }
+
+  @keyframes title-glow {
+    0%, 100% { text-shadow: 0 0 30px rgba(239,68,68,0.4); }
+    50% { text-shadow: 0 0 60px rgba(239,68,68,0.7), 0 0 90px rgba(244,63,94,0.5); }
+  }
+  .animate-title-glow { animation: title-glow 8s infinite ease-in-out; }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in-up { animation: fadeInUp 1s ease-out forwards; }
+
+  @keyframes gradient-slow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .animate-gradient-slow {
+    background-size: 300% 300%;
+    animation: gradient-slow 30s ease infinite;
+  }
+</style>
+
+{% endblock %}

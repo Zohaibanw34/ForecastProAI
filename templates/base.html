@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}ForecastPro AI{% endblock %}</title>
+
+  <!-- Alpine.js for dropdown toggle -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4f46e5',
+            'primary-dark': '#4338ca',
+            accent: '#a855f7',
+            'accent-dark': '#9333ea',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50
+             dark:from-gray-950 dark:via-purple-950 dark:to-indigo-950
+             text-gray-900 dark:text-gray-100 antialiased">
+
+  <!-- ✨ Fabulous Header with Centered Stylish Name & Updated Dropdown ✨ -->
+  <nav class="sticky top-0 z-50 backdrop-blur-2xl bg-gradient-to-r from-white/30 via-indigo-50/20 to-purple-50/20
+              dark:from-gray-950/40 dark:via-indigo-950/30 dark:to-purple-950/30
+              border-b border-white/30 dark:border-gray-800/40
+              shadow-2xl shadow-purple-500/20 transition-all duration-500">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4.5 flex items-center justify-between">
+
+      <!-- Left: Logo -->
+      <a href="/" class="flex items-center gap-3 group relative">
+        <div class="relative">
+          <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600
+                      flex items-center justify-center text-white font-extrabold text-xl sm:text-2xl
+                      shadow-xl shadow-purple-500/40 group-hover:shadow-purple-600/60
+                      group-hover:scale-110 group-hover:rotate-3 transition-all duration-400 ease-out">
+            FP
+          </div>
+          <div class="absolute inset-0 rounded-2xl bg-gradient-to-r from-indigo-500/40 to-purple-500/40 blur-xl opacity-0 group-hover:opacity-70 transition-opacity duration-500"></div>
+        </div>
+
+        <span class="text-2xl sm:text-3xl font-black bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600
+                     bg-clip-text text-transparent tracking-tight drop-shadow-md
+                     group-hover:tracking-normal transition-all duration-300">
+          ForecastPro AI
+        </span>
+      </a>
+
+      <!-- Center: Stylish "Alishba Aslam FYP" -->
+      <div class="hidden lg:flex absolute left-1/2 transform -translate-x-1/2 items-center gap-3 px-6 py-2 rounded-full 
+                  bg-gradient-to-r from-pink-500/30 via-rose-500/20 to-purple-500/30 
+                  border border-pink-400/30 dark:border-pink-700/40 shadow-lg shadow-pink-500/30">
+        <svg class="w-5 h-5 text-pink-600 dark:text-pink-400 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+        <span class="text-lg font-bold bg-gradient-to-r from-pink-600 via-rose-500 to-purple-600 bg-clip-text text-transparent tracking-wider drop-shadow-md">
+          Alishba Aslam FYP
+        </span>
+      </div>
+
+      <!-- Right Side: Dropdown Trigger -->
+      <div class="flex items-center">
+
+        {% if user.is_authenticated %}
+
+          <!-- Dropdown Trigger (avatar/initials) -->
+          <div class="relative" x-data="{ open: false }" @click.away="open = false">
+            <button 
+              @click="open = !open" 
+              class="flex items-center gap-3 px-3 sm:px-4 py-2 rounded-xl bg-white/30 dark:bg-slate-800/30 backdrop-blur-lg border border-white/20 dark:border-slate-700/40 hover:bg-white/50 dark:hover:bg-slate-700/50 transition-all shadow-md hover:shadow-lg focus:outline-none"
+            >
+              <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg sm:text-xl shadow-md">
+                {{ user.username|slice:":1"|upper }}
+              </div>
+              <span class="hidden sm:block font-medium text-slate-800 dark:text-slate-200">
+                {{ user.username }}
+              </span>
+              <svg class="w-4 h-4 sm:w-5 sm:h-5 text-slate-600 dark:text-slate-400 transition-transform" :class="open ? 'rotate-180' : ''" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <!-- Dropdown Menu – appears only on click -->
+            <div 
+              x-show="open" 
+              x-transition:enter="transition ease-out duration-200" 
+              x-transition:enter-start="opacity-0 scale-95 translate-y-2" 
+              x-transition:enter-end="opacity-100 scale-100 translate-y-0" 
+              x-transition:leave="transition ease-in duration-150" 
+              x-transition:leave-start="opacity-100 scale-100" 
+              x-transition:leave-end="opacity-0 scale-95"
+              class="absolute right-0 mt-3 w-72 bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl border border-white/30 dark:border-slate-700/40 rounded-2xl shadow-2xl shadow-purple-500/30 overflow-hidden z-50"
+            >
+              <div class="py-2 divide-y divide-slate-200/50 dark:divide-slate-700/50">
+
+                <a href="/" class="flex items-center gap-3 px-5 py-3 hover:bg-gradient-to-r hover:from-indigo-500/10 hover:to-purple-500/10 transition-colors">
+                  <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                  </svg>
+                  <span class="text-slate-800 dark:text-slate-200 font-medium">Dashboard</span>
+                </a>
+
+                <a href="/sales/upload/" class="flex items-center gap-3 px-5 py-3 hover:bg-gradient-to-r hover:from-sky-500/10 hover:to-blue-500/10 transition-colors">
+                  <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l-7-7m0 0l7-7m-7 7h18" />
+                  </svg>
+                  <span class="text-slate-800 dark:text-slate-200 font-medium">Upload Sales</span>
+                </a>
+
+                <a href="/forecast/generate/" class="flex items-center gap-3 px-5 py-3 hover:bg-gradient-to-r hover:from-violet-500/10 hover:to-purple-500/10 transition-colors">
+                  <svg class="w-5 h-5 text-purple-600 dark:text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                  </svg>
+                  <span class="text-slate-800 dark:text-slate-200 font-medium">Generate Forecast</span>
+                </a>
+
+                <!-- Forecast List – NEW ITEM -->
+                <a href="/forecast/list/" class="flex items-center gap-3 px-5 py-3 hover:bg-gradient-to-r hover:from-teal-500/10 hover:to-cyan-500/10 transition-colors">
+                  <svg class="w-5 h-5 text-teal-600 dark:text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                  </svg>
+                  <span class="text-slate-800 dark:text-slate-200 font-medium">Forecast List</span>
+                </a>
+
+                <a href="/reports/" class="flex items-center gap-3 px-5 py-3 hover:bg-gradient-to-r hover:from-amber-500/10 hover:to-yellow-500/10 transition-colors">
+                  <svg class="w-5 h-5 text-amber-600 dark:text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                  <span class="text-slate-800 dark:text-slate-200 font-medium">Reports</span>
+                </a>
+
+                <a href="/alerts/" class="flex items-center gap-3 px-5 py-3 hover:bg-gradient-to-r hover:from-red-500/10 hover:to-rose-500/10 transition-colors">
+                  <svg class="w-5 h-5 text-red-600 dark:text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                  </svg>
+                  <span class="text-slate-800 dark:text-slate-200 font-medium">Alerts</span>
+                </a>
+
+                <a href="/settings/" class="flex items-center gap-3 px-5 py-3 hover:bg-gradient-to-r hover:from-indigo-500/10 hover:to-violet-500/10 transition-colors">
+                  <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <span class="text-slate-800 dark:text-slate-200 font-medium">Settings</span>
+                </a>
+              </div>
+
+              <hr class="border-slate-200/50 dark:border-slate-700/50">
+
+              <!-- Logout -->
+              <form method="post" action="{% url 'logout' %}" class="w-full">
+                {% csrf_token %}
+                <button
+                  type="submit"
+                  class="w-full flex items-center gap-3 px-5 py-3 text-left text-red-600 dark:text-red-400 hover:bg-red-50/50 dark:hover:bg-red-950/30 transition-colors rounded-b-2xl"
+                >
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                  </svg>
+                  Logout
+                </button>
+              </form>
+            </div>
+          </div>
+
+        {% else %}
+
+          <!-- Non-authenticated: Login & Register -->
+          <a href="/login/"
+             class="px-4 sm:px-5 lg:px-6 py-2 rounded-xl font-semibold text-indigo-600 dark:text-indigo-400
+                    hover:bg-indigo-50/50 dark:hover:bg-indigo-900/30 hover:text-indigo-700 dark:hover:text-indigo-300
+                    transition-all duration-300 text-sm sm:text-base flex items-center gap-2">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+            </svg>
+            Login
+          </a>
+
+          <a href="/register/"
+             class="px-5 sm:px-6 lg:px-7 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600
+                    hover:from-indigo-700 hover:to-purple-700
+                    text-white font-semibold text-sm sm:text-base
+                    shadow-lg shadow-purple-500/30 hover:shadow-purple-600/50
+                    transition-all duration-300 hover:scale-105 flex items-center gap-2">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+            </svg>
+            Register
+          </a>
+
+        {% endif %}
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-10 lg:py-12">
+    {% block content %}
+      <div class="text-center py-16 sm:py-20 text-gray-500 dark:text-gray-400">
+        <p class="text-lg sm:text-xl">Loading content...</p>
+      </div>
+    {% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto py-5 sm:py-6 text-center text-xs sm:text-sm text-gray-500 dark:text-gray-400
+                 border-t border-white/10 dark:border-gray-800/40
+                 bg-white/10 dark:bg-gray-900/10 backdrop-blur-sm">
+    <p>© {{ "now"|date:"Y" }} ForecastPro AI • Intelligent Forecasting for Smarter Decisions</p>
+  </footer>
+
+</body>
+</html>
